@@ -1,0 +1,27 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+}
+
+.icon {
+  margin-bottom: 4px;
+  color: var(--ink-lo);
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--ink-mid);
+}
+
+.hint {
+  max-width: 280px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-lo);
+}

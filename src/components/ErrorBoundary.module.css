@@ -9,9 +9,7 @@
   color: var(--ink-mid);
 }
 
-.wrap > .material-symbols-outlined,
-.wrap > span {
-  font-size: 28px;
+.icon {
   color: var(--ink-lo);
 }
 

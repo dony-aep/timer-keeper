@@ -5,6 +5,7 @@ import {
   ModalOverlay,
 } from 'react-aria-components'
 import type { ReactNode } from 'react'
+import { X } from 'lucide-react'
 import { IconButton } from './Button'
 import styles from './Modal.module.css'
 
@@ -50,7 +51,7 @@ export function PanelDialog({
                 <Heading slot="title" className={styles.title}>
                   {title}
                 </Heading>
-                <IconButton icon="close" aria-label="Close dialog" onPress={close} />
+                <IconButton icon={X} aria-label="Close dialog" onPress={close} />
               </header>
               <div className={styles.body}>{children(close)}</div>
               {footer ? <footer className={styles.footer}>{footer(close)}</footer> : null}

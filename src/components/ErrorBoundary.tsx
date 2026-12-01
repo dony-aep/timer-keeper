@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { CircleAlert } from 'lucide-react'
+import { Icon } from './ui/Icon'
 import styles from './ErrorBoundary.module.css'
 
 interface Props {
@@ -24,9 +26,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         <div className={styles.wrap}>
-          <span className="material-symbols-outlined" aria-hidden="true">
-            error
-          </span>
+          <Icon icon={CircleAlert} size={28} className={styles.icon} />
           <h3 className={styles.title}>Something went wrong</h3>
           <pre className={styles.message}>{this.state.error.message}</pre>
           <button className={styles.reload} onClick={() => location.reload()}>

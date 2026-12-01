@@ -35,13 +35,13 @@
   color: var(--ink-lo);
 }
 
+/* Al pie de la tarjeta: si una etiqueta ocupa dos líneas, las cifras siguen alineadas. */
 .value {
+  margin-top: auto;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
   font-variation-settings: 'wght' 560;
-  /* Scales down on narrow panels so HH:MM:SS readouts don't clip in a
-     ~80px-wide card, then settles at 18px once there's room. */
-  font-size: clamp(14px, 4.5vw, 18px);
+  font-size: 18px;
   color: var(--ink-hi);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -56,10 +56,13 @@
   white-space: nowrap;
 }
 
-/* Below 300px the cards stack full-width (see DashboardTab), so there's plenty
-   of room — restore the full readout size instead of the cramped 3-up clamp. */
-@media (max-width: 300px) {
-  .value {
+.primary .value {
+  font-size: 24px;
+}
+
+/* En una fila de tres la tarjeta principal tiene el mismo ancho que las otras. */
+@media (min-width: 400px) {
+  .primary .value {
     font-size: 18px;
   }
 }

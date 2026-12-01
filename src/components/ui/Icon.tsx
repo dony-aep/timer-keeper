@@ -1,27 +1,19 @@
+import type { LucideIcon } from 'lucide-react'
 import styles from './Icon.module.css'
-import type { IconName } from './iconNames'
 
 interface IconProps {
-  /** Material Symbols glyph name, e.g. "play_arrow". */
-  name: IconName
-  /** Font size in px (Material Symbols are square). */
+  icon: LucideIcon
+  /** Lado en px. */
   size?: number
-  /** Animate the FILL axis 0 -> 1 (used by the transport key while running). */
+  /** Rellena el trazo con el color del texto (la tecla de transporte mientras cuenta). */
   filled?: boolean
   className?: string
 }
 
-/**
- * Material Symbols (OUTLINED variant only). Decorative by default —
- * interactive parents must carry their own accessible label.
- */
-export function Icon({ name, size = 18, filled = false, className }: IconProps) {
-  const classes = ['material-symbols-outlined', styles.icon]
+/** Decorativo: el control que lo contiene lleva su propia etiqueta accesible. */
+export function Icon({ icon: Glyph, size = 18, filled = false, className }: IconProps) {
+  const classes = [styles.icon]
   if (filled) classes.push(styles.filled)
   if (className) classes.push(className)
-  return (
-    <span aria-hidden="true" className={classes.join(' ')} style={{ fontSize: size }}>
-      {name}
-    </span>
-  )
+  return <Glyph aria-hidden="true" size={size} strokeWidth={1.75} className={classes.join(' ')} />
 }

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components'
+import { CalendarDays, ChartBar, ChartPie, FolderOpen, Hourglass } from 'lucide-react'
 import { useTimer, useTimerClock } from '../../context/TimerContext'
 import { StatCard } from '../ui/StatCard'
 import { DonutChart } from '../ui/DonutChart'
 import { BarList } from '../ui/BarList'
+import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
 import { totalSeconds, todaySeconds } from '../../lib/store'
 import { dayKey, formatTime } from '../../lib/time'
@@ -18,8 +20,8 @@ function LiveTotals({ total, today }: { total: number; today: number }) {
   const { liveSeconds } = useTimerClock()
   return (
     <>
-      <StatCard icon="hourglass_top" label="Total tracked" value={formatTime(total + liveSeconds)} />
-      <StatCard icon="today" label="Today" value={formatTime(today + liveSeconds)} />
+      <StatCard icon={Hourglass} label="Total" value={formatTime(total + liveSeconds)} primary />
+      <StatCard icon={CalendarDays} label="Today" value={formatTime(today + liveSeconds)} />
     </>
   )
 }
@@ -50,7 +52,7 @@ export function DashboardTab() {
     <div className={styles.tab}>
       <section className={styles.stats} aria-label="Summary">
         <LiveTotals total={total} today={today} />
-        <StatCard icon="folder_open" label="Projects" value={String(projectCount)} />
+        <StatCard icon={FolderOpen} label="Projects" value={String(projectCount)} />
       </section>
 
       <section className={styles.distribution} aria-label="Time distribution">
@@ -68,10 +70,10 @@ export function DashboardTab() {
               aria-label="Chart type"
             >
               <ToggleButton id="donut" className={styles.iconToggle} aria-label="Donut chart">
-                <Icon name="donut_large" size={16} />
+                <Icon icon={ChartPie} size={16} />
               </ToggleButton>
               <ToggleButton id="bar" className={styles.iconToggle} aria-label="Bar chart">
-                <Icon name="bar_chart" size={16} />
+                <Icon icon={ChartBar} size={16} />
               </ToggleButton>
             </ToggleButtonGroup>
 
@@ -97,17 +99,17 @@ export function DashboardTab() {
           </div>
         </div>
 
-        {chartType === 'donut' ? (
-          <DonutChart
-            items={items}
-            emptyLabel="No projects tracked yet."
-            onColorChange={setProjectColor}
+        {total <= 0 ? (
+          <EmptyState
+            icon={chartType === 'donut' ? ChartPie : ChartBar}
+            title="No time tracked yet"
+            hint="Start the timer on a project to see how your time splits."
+            className={styles.empty}
           />
+        ) : chartType === 'donut' ? (
+          <DonutChart items={items} onColorChange={setProjectColor} />
         ) : (
-          <BarList
-            items={items}
-            emptyLabel="No projects tracked yet."
-          />
+          <BarList items={items} />
         )}
       </section>
     </div>

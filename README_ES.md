@@ -60,7 +60,6 @@ npm run dev        # servidor de desarrollo de Vite (vista previa en navegador; 
 npm run build      # chequeo de tipos + build de producción a dist/
 npm run deploy     # build + copia a %APPDATA%\Adobe\CEP\extensions (instalación local)
 npm run package    # build + zip de dist/ en releases/ para distribución
-npm run icons      # regenera la fuente de iconos tras añadir uno a iconNames.ts
 npm run sign       # build + .zxp firmado en releases/ (requiere ZXPSignCmd y un certificado)
 ```
 
@@ -70,7 +69,7 @@ Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
 - UI en **React 19** + **TypeScript**, compilada con **Vite** (`build.target: chrome88`).
 - **react-aria-components** para controles accesibles y navegables por teclado.
 - **CSS Modules** + tokens de diseño (sin Tailwind), tema monocromático "de instrumento".
-- Fuentes/iconos empaquetados localmente (Google Sans Flex + subset de Material Symbols Outlined) — offline, sin CDN.
+- Fuentes e iconos empaquetados localmente (Google Sans Flex + iconos Lucide como SVG en línea) — offline, sin CDN.
 - Lógica host en **ExtendScript** (`public/jsx/hostscript.jsx`, bajo el namespace `$.global.TimerKeeper`) conectada a la UI vía `CSInterface.evalScript`.
 
 ## Compatibilidad
@@ -93,7 +92,7 @@ Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
 - **Dashboard:** tiempo total registrado, tiempo de hoy (real, por día calendario), número de proyectos, y una distribución en dona o en barras horizontales con alternador Top 5 / Todos. Cada proyecto puede tener su propio color.
 - **Modal de ayuda:** guía de uso, atajo "Abrir Ubicación de Datos", y enlace de contacto/documentación.
 - **Notificaciones toast** para advertencias (p. ej. "pausa antes de reiniciar") y confirmaciones.
-- **Notificaciones de actualización:** consulta GitHub Releases (como máximo una vez al día) y muestra un enlace en el footer cuando hay una versión más nueva; el chequeo manual "Check for Updates" vive en el menú flyout. Totalmente silencioso sin conexión.
+- **Notificaciones de actualización:** consulta GitHub Releases (como máximo una vez al día). El pie muestra siempre la versión instalada y se convierte en un botón **Update vX.Y.Z** cuando hay una más nueva; hacer clic en la versión, en **Check now** dentro de la ayuda o en "Check for Updates" del menú flyout lo comprueba al momento. Totalmente silencioso sin conexión.
 - **Menú flyout:** refrescar, buscar actualizaciones y abrir documentación, directamente desde el menú del panel.
 
 ## Uso
@@ -108,7 +107,7 @@ Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
    - Revisa el tiempo total registrado, el tiempo de hoy, y el número de proyectos rastreados.
    - Alterna entre **Top 5** y **Todos** los proyectos en la vista de distribución.
    - Haz clic en el cuadradito de un proyecto en la leyenda de la dona para elegir su color, o en **Automatic** para volver al gris.
-5. **Ayuda:** haz clic en el icono de ayuda en el pie para ver una guía de uso, acceso rápido a la carpeta de tu archivo de datos, y enlaces de soporte/documentación.
+5. **Ayuda:** haz clic en el icono de ayuda en el pie para ver el estado de la versión, una guía de uso, acceso rápido a la carpeta de tu archivo de datos y la documentación en línea.
 6. **Menú flyout:** abre el menú del panel (arriba a la derecha) para actualizar la lista de proyectos, activar **Auto-pause when idle** o abrir la documentación en línea.
 
 ## Datos

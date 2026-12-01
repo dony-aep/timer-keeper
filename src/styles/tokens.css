@@ -22,8 +22,10 @@
 
   /* --- Ink --- */
   --ink-hi: #e8e8e8;
-  --ink-mid: #9a9a9a;
-  --ink-lo: #6b6b6b;
+  /* ink-lo da 4.6:1 sobre surface-2 (WCAG AA para texto pequeño); ink-mid sube con él
+     para mantener tres escalones claros hasta ink-hi. */
+  --ink-mid: #b0b0b0;
+  --ink-lo: #8e8e8e;
   --ink-max: #ffffff; /* RUNNING timer digits ONLY */
 
   /* --- Inverted key (primary action) --- */

@@ -13,8 +13,6 @@ export interface DonutChartItem {
 
 interface DonutChartProps {
   items: DonutChartItem[]
-  /** Empty-state copy, shown when there's nothing to plot. */
-  emptyLabel?: string
   /** Makes the legend swatches open a color picker. */
   onColorChange?: (id: string, color: string | null) => void
 }
@@ -55,7 +53,7 @@ function CenterValue({ text }: { text: string }) {
  * legend row) surfaces that project's readout in the ring's hole; the legend is
  * the keyboard-navigable, screen-reader accessible representation.
  */
-export function DonutChart({ items, emptyLabel = 'No data yet.', onColorChange }: DonutChartProps) {
+export function DonutChart({ items, onColorChange }: DonutChartProps) {
   const [activeId, setActiveId] = useState<string | null>(null)
 
   const total = items.reduce((sum, i) => sum + i.seconds, 0)
@@ -79,10 +77,6 @@ export function DonutChart({ items, emptyLabel = 'No data yet.', onColorChange }
       }
     })
   }, [items, total])
-
-  if (items.length === 0 || total <= 0) {
-    return <p className={styles.empty}>{emptyLabel}</p>
-  }
 
   const active = activeId ? segments.find((s) => s.id === activeId) : null
 

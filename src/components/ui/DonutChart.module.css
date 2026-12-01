@@ -169,23 +169,12 @@
   color: var(--ink-lo);
 }
 
-.empty {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  color: var(--ink-lo);
-  font-size: 12px;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-2);
-}
-
 /* On wider panels, sit the ring and legend side by side. */
 @media (min-width: 400px) {
+  /* Arriba y no al centro: la sección crece con el panel y la dona se separaba de su leyenda. */
   .chart {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
   }
 

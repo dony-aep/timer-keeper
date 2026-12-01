@@ -10,8 +10,6 @@ export interface BarListItem {
 
 interface BarListProps {
   items: BarListItem[]
-  /** Empty-state copy, shown when `items` is empty. */
-  emptyLabel?: string
 }
 
 /**
@@ -19,10 +17,7 @@ interface BarListProps {
  * value (relative rank), while the readout shows each project's share and time.
  * Each row is an accessible, self-describing list item.
  */
-export function BarList({ items, emptyLabel = 'No data yet.' }: BarListProps) {
-  if (items.length === 0) {
-    return <p className={styles.empty}>{emptyLabel}</p>
-  }
+export function BarList({ items }: BarListProps) {
   const max = Math.max(...items.map((i) => i.seconds), 1)
   const total = items.reduce((sum, i) => sum + i.seconds, 0)
   return (

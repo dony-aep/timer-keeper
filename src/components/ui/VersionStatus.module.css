@@ -1,0 +1,64 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-lo);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition:
+    color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out);
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--ink-hi);
+  border-color: var(--line);
+}
+
+.chip:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.chip:disabled {
+  cursor: default;
+}
+
+/* Hay versión nueva: tecla invertida, como Start. Sigue siendo monocromo. */
+.available {
+  font-weight: 620;
+  color: var(--key-ink);
+  background: var(--key-bg);
+  animation: tk-fade var(--dur-3) var(--ease-out);
+}
+
+.available:hover:not(:disabled) {
+  color: var(--key-ink);
+  background: var(--key-bg-hover);
+  border-color: transparent;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

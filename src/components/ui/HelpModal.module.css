@@ -2,75 +2,85 @@
    HelpModal — content styling. Chrome comes from Modal.module.css.
    ============================================================ */
 
-.section + .section {
-  margin-top: 18px;
+.section {
+  margin-top: 20px;
 }
 
 .heading {
+  margin-bottom: 10px;
   font-size: 12px;
   font-weight: 620;
   letter-spacing: 0.02em;
-  color: var(--ink-hi);
-  margin-bottom: 8px;
+  color: var(--ink-lo);
 }
 
-.list {
+.rows {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-left: 16px;
-  list-style: disc;
-  color: var(--ink-mid);
-  line-height: 1.5;
+  gap: 12px;
+  list-style: none;
 }
 
-.paragraph {
-  color: var(--ink-mid);
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-
-.paragraph + .paragraph {
-  margin-top: -4px;
-}
-
-/* Important Tips: a quiet raised card, not a color accent. */
-.tips {
-  padding: 12px 14px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-1);
-}
-
-.tips .list {
-  color: var(--ink-hi);
-}
-
-.contactRow {
+.row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 
-.url {
-  flex: 1;
-  min-width: 0;
-  font-size: 11.5px;
+.rowIcon {
+  display: inline-flex;
+  flex: none;
+  padding-top: 1px;
   color: var(--ink-lo);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-1);
-  background: var(--surface-2);
 }
 
-.watermark {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.term {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--ink-hi);
+}
+
+.desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
+
+.section > .desc {
+  margin-bottom: 10px;
+}
+
+.path {
+  font-family: inherit;
   font-size: 11.5px;
-  letter-spacing: 0.01em;
-  color: var(--ink-lo);
+  color: var(--ink-hi);
+  word-break: break-all;
+}
+
+.versionCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+}
+
+.versionIcon {
+  margin-top: 1px;
+  color: var(--ink-mid);
+}
+
+.versionAction {
+  display: flex;
+  margin-top: 8px;
 }

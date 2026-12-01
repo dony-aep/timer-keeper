@@ -103,7 +103,7 @@
   color: var(--ink-mid);
 }
 
-.projectRow > span.material-symbols-outlined {
+.projectRow > svg {
   color: var(--ink-lo);
   flex: none;
 }
@@ -157,11 +157,6 @@
 
 .empty {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-lo);
-  font-size: 12px;
   border: 1px dashed var(--line);
   border-radius: var(--radius-2);
 }
@@ -228,11 +223,8 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.listActions > button:first-child {
-  flex: 1;
+  justify-content: flex-end;
+  gap: 4px;
 }
 
 /* ---------- Narrow panels (CEP panels dock as thin as 250px) ---------- */

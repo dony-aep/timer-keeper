@@ -1,10 +1,12 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { ListBox, ListBoxItem } from 'react-aria-components'
+import { ArrowLeftRight, Clapperboard, FolderOpen, Pause, Play, RefreshCw, RotateCcw, Search, Trash2 } from 'lucide-react'
 import { useTimer, useTimerClock } from '../../context/TimerContext'
 import { useToasts } from '../toast/ToastProvider'
 import { Button, IconButton } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { SearchField } from '../ui/SearchField'
+import { EmptyState } from '../ui/EmptyState'
 import { ConfirmDialog, type ConfirmRequest } from '../ui/ConfirmDialog'
 import { basename } from '../../lib/store'
 import { formatTime, formatDescriptive, readoutScale } from '../../lib/time'
@@ -149,7 +151,7 @@ export function TimerTab() {
         <div className={styles.readoutRow}>
           <LiveTimeReadout descriptive={useDescriptiveFormat} running={running} />
           <IconButton
-            icon="swap_horiz"
+            icon={ArrowLeftRight}
             aria-label="Toggle time format"
             size={16}
             onPress={toggleTimeFormat}
@@ -157,14 +159,14 @@ export function TimerTab() {
         </div>
 
         <div className={styles.projectRow}>
-          <Icon name="movie" size={14} />
+          <Icon icon={Clapperboard} size={14} />
           <span className={styles.projectName}>{projectLabel}</span>
         </div>
 
         <div className={styles.transport}>
           <Button
             variant="key"
-            icon={running ? 'pause' : 'play_arrow'}
+            icon={running ? Pause : Play}
             iconFilled={running}
             onPress={running ? pause : start}
           >
@@ -172,7 +174,7 @@ export function TimerTab() {
           </Button>
           <Button
             variant="outline"
-            icon="restart_alt"
+            icon={RotateCcw}
             isDisabled={!selectedProject || running}
             onPress={requestReset}
           >
@@ -193,9 +195,16 @@ export function TimerTab() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className={styles.empty}>
-            {store.projects.length === 0 ? 'No projects tracked yet.' : 'No matches.'}
-          </div>
+          store.projects.length === 0 ? (
+            <EmptyState
+              icon={FolderOpen}
+              title="No projects tracked yet"
+              hint="Open a project in After Effects and press Start."
+              className={styles.empty}
+            />
+          ) : (
+            <EmptyState icon={Search} title="No matches" className={styles.empty} />
+          )
         ) : (
           <ListBox
             aria-label="Tracked projects"
@@ -233,15 +242,13 @@ export function TimerTab() {
         )}
 
         <div className={styles.listActions}>
-          <Button
-            variant="outline"
-            icon="delete"
+          <IconButton
+            icon={Trash2}
+            aria-label="Delete selected project"
             isDisabled={!selectedProject || running}
             onPress={requestDelete}
-          >
-            Delete
-          </Button>
-          <IconButton icon="refresh" aria-label="Refresh project data" onPress={() => void refresh()} />
+          />
+          <IconButton icon={RefreshCw} aria-label="Refresh project data" onPress={() => void refresh()} />
         </div>
       </section>
 

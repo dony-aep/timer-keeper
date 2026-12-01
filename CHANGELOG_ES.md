@@ -7,8 +7,25 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
 
 ## [Sin publicar]
 
+### Añadido
+- **Versión en el pie**: el pie del panel muestra siempre la versión instalada, con una marca cuando un chequeo ha confirmado que es la última. Al hacer clic vuelve a comprobarlo. Si hay una release más nueva, se convierte en un botón **Update vX.Y.Z** que abre su página.
+- **Estado de la versión en la ayuda**: la ayuda empieza con la versión instalada, si está al día y hace cuánto se comprobó, con un botón **Check now**, o **Update vX.Y.Z** cuando hay una más nueva.
+
+### Cambiado
+- **Iconos nuevos**: el panel usa ahora los iconos de Lucide, dibujados en SVG de línea fina y con los mismos tamaños de antes. Van dentro del código del panel, así que ya no hay una fuente de iconos que cargar.
+- **Ayuda reescrita**: más corta, agrupada en Tracking time, Projects, Dashboard y Your data, con una línea por control junto a su icono. Ahora explica la pausa por inactividad y los colores de proyecto, dice que se guarda cada 30 segundos y da la ruta del archivo de datos. Ya no aconseja pausar antes de cambiar de proyecto, porque el panel lo hace solo. También desaparecen el botón Close y el pie: la ayuda se cierra con la X, con Escape o con un clic fuera, y el enlace a la documentación es ahora su última sección.
+- **Las listas vacías dicen qué hacer**: sin nada registrado, la lista de proyectos pide abrir un proyecto y pulsar Start, y el Dashboard pide arrancar el timer en un proyecto. Una búsqueda sin resultados lo dice con su propio mensaje.
+- **Delete es un botón de icono**: está junto a Refresh, en vez de ocupar todo el ancho del panel mientras está deshabilitado.
+- **«Total» en vez de «Total tracked»** en la primera tarjeta del Dashboard, para que la etiqueta quepa en una línea.
+- **Resumen del Dashboard pensado para paneles estrechos**: Total ocupa toda la primera fila con una cifra más grande, y Today y Projects comparten la fila de abajo. Desde 400 px de ancho las tres vuelven a ir en una fila. Las cifras se quedan en 18 px en vez de bajar a 14 px en paneles estrechos.
+- **Textos secundarios más legibles**: etiquetas, títulos de sección, indicaciones y el pie usan un gris más claro, que ahora llega a un contraste de 4,6:1 en todas las superficies del panel (era de 2,8:1 sobre botones y filas). El texto normal también sube un escalón, así los tres niveles de gris siguen distinguiéndose.
+- **Tarjeta de versión en la ayuda**: el botón va debajo del texto, así el estado se lee en una línea con el panel estrecho.
+
 ### Corregido
 - **Cerrar una notificación cerraba el diálogo de debajo**: con la ayuda u otro diálogo abierto, hacer clic en la X de una notificación cerraba el diálogo y dejaba la notificación. Los clics en las notificaciones ya no cuentan como clics fuera del diálogo.
+- **El Total se cortaba en el Dashboard**: con el panel a unos 320 px, Total se veía como «88:29:…» y Today como «00:00:…». Ahora las dos se ven enteras hasta el mínimo de 250 px del panel.
+- **La dona lejos de su leyenda en paneles anchos**: con la dona al lado de la lista, la dona quedaba en el centro vertical de la sección y la leyenda empezaba arriba. Ahora las dos empiezan arriba.
+- **Cifras del Dashboard a distinta altura**: con el panel estrecho, la etiqueta «Total tracked» ocupaba dos líneas y su tiempo quedaba más abajo que los de «Today» y «Projects». Ahora las tres cifras se alinean al pie de su tarjeta.
 
 ## [4.2.2] - 2026-11-19
 

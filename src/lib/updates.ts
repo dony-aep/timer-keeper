@@ -93,6 +93,22 @@ export function readCachedUpdate(currentVersion: string = CURRENT_VERSION): Upda
   return isNewerVersion(cached.version, currentVersion) ? cached : null
 }
 
+/** Momento del último chequeo que llegó a GitHub; los fallidos no lo actualizan. */
+export function readLastCheckedAt(): number | null {
+  const value = readJSON<number>(LAST_CHECK_KEY)
+  return typeof value === 'number' && value > 0 ? value : null
+}
+
+export function describeLastCheck(checkedAt: number, now: number = Date.now()): string {
+  const minutes = Math.floor(Math.max(0, now - checkedAt) / 60_000)
+  if (minutes < 1) return 'just now'
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return `${hours} h ago`
+  const days = Math.floor(hours / 24)
+  return days === 1 ? '1 day ago' : `${days} days ago`
+}
+
 async function fetchLatestRelease(): Promise<UpdateInfo | null> {
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)

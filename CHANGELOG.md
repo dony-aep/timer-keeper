@@ -7,8 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Version in the footer**: the panel's footer always shows the installed version, with a check mark once a check has confirmed it is the latest. Click it to check again. When a newer release exists it turns into an **Update vX.Y.Z** button that opens the release page.
+- **Version status in Help**: Help opens with the installed version, whether it is up to date and how long ago it was checked, with a **Check now** button, or **Update vX.Y.Z** when there is a newer one.
+
+### Changed
+- **New icons**: the panel now uses Lucide icons, drawn as thin-line SVG at the same sizes as before. They are part of the panel's code, so there is no icon font left to load.
+- **Help rewritten**: shorter, grouped by Tracking time, Projects, Dashboard and Your data, one line per control next to its icon. It now covers auto-pause when idle and project colors, says that saving happens every 30 seconds, and gives the data file's path. The old tip to pause before switching projects is gone, since the panel already does it. The Close button and the footer are gone too: the X, Escape or a click outside close Help, and the documentation link is now its last section.
+- **Empty lists tell you what to do**: with nothing tracked yet, the project list says to open a project and press Start, and the Dashboard says to start the timer on a project. A search with no results says so with its own message.
+- **Delete is an icon button**: it sits next to Refresh instead of taking the full width of the panel while disabled.
+- **"Total" instead of "Total tracked"** on the first Dashboard card, so the label fits on one line.
+- **Dashboard summary laid out for narrow panels**: Total takes the full first row with a larger number, and Today and Projects share the row below. From 400 px wide the three sit in one row again. The numbers stay at 18 px instead of shrinking to 14 px in narrow panels.
+- **Easier-to-read secondary text**: labels, section titles, hints and the footer use a lighter grey, which now reaches a 4.6:1 contrast on every panel surface (it was 2.8:1 on buttons and rows). Body text is a step lighter too, so the three levels of grey stay distinct.
+- **Version card in Help**: its button now sits under the text, so the status reads on one line in a narrow panel.
+
 ### Fixed
 - **Closing a notification closed the dialog behind it**: with Help or another dialog open, clicking the X of a notification on top closed the dialog and left the notification. Clicks on notifications no longer count as clicks outside the dialog.
+- **Total cut off in the Dashboard**: in a panel about 320 px wide, Total showed as «88:29:…» and Today as «00:00:…». Both now show in full down to the panel's 250 px minimum.
+- **Donut far from its legend in wide panels**: with the ring beside the list, the ring sat in the vertical middle of the section while the legend started at the top. Both now start at the top.
+- **Dashboard readouts at different heights**: when the panel was narrow, the "Total tracked" label took two lines and its time sat lower than "Today" and "Projects". The three values now line up at the bottom of their cards.
 
 ## [4.2.2] - 2026-11-19
 

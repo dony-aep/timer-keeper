@@ -11,12 +11,26 @@
   overflow-y: auto;
 }
 
+/* Total arriba a todo el ancho y Today y Projects debajo: a 18 px, «00:00:00» necesita
+   unos 110 px por tarjeta, y tres no caben hasta que el panel llega a 400 px. */
 .stats {
   display: grid;
-  /* 3-up on the default 300px panel; reflows to 2 (then 1) as the panel
-     narrows toward its 250px minimum, so time values stop getting clipped. */
-  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+.stats > :first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 400px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats > :first-child {
+    grid-column: auto;
+  }
 }
 
 .distribution {
@@ -28,6 +42,12 @@
      also covers the bar list's. Below this the tab's own overflow-y takes over instead
      of squashing the chart; above it the lists grow and scroll inside. */
   min-height: 320px;
+}
+
+.empty {
+  flex: 1;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-2);
 }
 
 .distributionHeader {
@@ -124,10 +144,6 @@
 /* On narrow panels, drop straight to a single full-width column: with three
    cards, an auto-fit 2+1 layout looks lopsided and clips long time values. */
 @media (max-width: 300px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
   .tab {
     gap: 12px;
     padding: 10px;

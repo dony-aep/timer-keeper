@@ -8,9 +8,9 @@ import {
   type ReactNode,
 } from 'react'
 import { Button as AriaButton } from 'react-aria-components'
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X, type LucideIcon } from 'lucide-react'
 import { useTimer, type NoticeKind } from '../../context/TimerContext'
 import { Icon } from '../ui/Icon'
-import type { IconName } from '../ui/iconNames'
 import styles from './Toast.module.css'
 
 const EXIT_MS = 220
@@ -28,11 +28,11 @@ function autoDismissDelay(message: string, kind: NoticeKind): number {
 }
 
 /** Monochrome vocabulary: state is icon + luminance, never hue. */
-const KIND_ICON: Record<NoticeKind, IconName> = {
-  success: 'check_circle',
-  warning: 'warning',
-  error: 'error',
-  info: 'info',
+const KIND_ICON: Record<NoticeKind, LucideIcon> = {
+  success: CircleCheck,
+  warning: TriangleAlert,
+  error: CircleAlert,
+  info: Info,
 }
 
 interface ToastItem {
@@ -164,9 +164,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             onMouseLeave={() => resume(toast)}
           >
             <Icon
-              name={KIND_ICON[toast.kind]}
+              icon={KIND_ICON[toast.kind]}
               size={17}
-              filled={toast.kind === 'error' || toast.kind === 'warning'}
               className={styles.kindIcon}
             />
             <p className={styles.message}>{toast.message}</p>
@@ -175,7 +174,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               aria-label="Dismiss notification"
               onPress={() => dismiss(toast.id)}
             >
-              <Icon name="close" size={14} />
+              <Icon icon={X} size={14} />
             </AriaButton>
           </div>
         ))}

@@ -2,17 +2,6 @@
    BarList — monochrome horizontal distribution.
    ============================================================ */
 
-.empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  color: var(--ink-lo);
-  font-size: 12px;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-2);
-}
-
 /* Same rule as the donut legend: fills the section, never shorter than about five rows,
    and scrolls inside instead of stretching the tab with every tracked project. */
 .list {
