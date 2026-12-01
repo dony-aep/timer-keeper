@@ -56,7 +56,7 @@ Requires **Node.js 20.19+ or 22.12+** (Vite 8 requirement).
 
 ```bash
 npm install        # install dependencies
-npm run dev        # start the Vite dev server (browser preview)
+npm run dev        # start the Vite dev server (browser preview, reads your real timerData.json without writing it)
 npm run build      # type-check + production build to dist/
 npm run deploy     # build + copy to %APPDATA%\Adobe\CEP\extensions (local install)
 npm run package    # build + zip dist/ into releases/ for distribution

@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'fs'
-import { resolve } from 'path'
+import { join, resolve } from 'path'
+import { homedir } from 'os'
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'))
 
@@ -33,6 +34,8 @@ function syncManifestVersion() {
 function cepClassicScriptTags() {
   return {
     name: 'cep-classic-script-tags',
+    // En `npm run dev` Vite sirve módulos sueltos que solo cargan como type="module".
+    apply: 'build' as const,
     transformIndexHtml: {
       order: 'post' as const,
       handler(html: string) {
@@ -42,9 +45,32 @@ function cepClassicScriptTags() {
   }
 }
 
+// Solo en `npm run dev`: sirve en lectura el timerData.json real para ver el panel con
+// datos fuera de After Effects. Supone Documentos en %USERPROFILE%\Documents, como en
+// Folder.myDocuments del host cuando la carpeta no está redirigida.
+function devTimerData() {
+  return {
+    name: 'dev-timer-data',
+    apply: 'serve' as const,
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use('/__dev/timerData.json', (_req, res) => {
+        const file = join(homedir(), 'Documents', 'Adobe', 'TimerData', 'timerData.json')
+        try {
+          const text = readFileSync(file, 'utf-8')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(text)
+        } catch {
+          res.statusCode = 404
+          res.end()
+        }
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cepClassicScriptTags(), syncManifestVersion()],
+  plugins: [react(), cepClassicScriptTags(), syncManifestVersion(), devTimerData()],
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),

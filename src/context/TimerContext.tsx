@@ -471,7 +471,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
    */
   const loadFromDisk = useCallback(async () => {
     const backend = await resolveBackend()
-    const raw = backend ? await backend.load() : ''
+    const raw = backend ? await backend.load() : import.meta.env.DEV ? await loadDevData() : ''
     const rawTrim = (raw ?? '').trim()
     const result = parseStore(raw)
     if (rawTrim === 'false' || result.error === true) {
@@ -887,4 +887,14 @@ export function useTimer(): TimerContextValue {
   const ctx = useContext(TimerContext)
   if (!ctx) throw new Error('useTimer must be used within a TimerProvider')
   return ctx
+}
+
+/** Solo en `npm run dev` fuera de AE: lee los datos reales que sirve vite.config.ts. */
+async function loadDevData(): Promise<string> {
+  try {
+    const res = await fetch('/__dev/timerData.json')
+    return res.ok ? await res.text() : ''
+  } catch {
+    return ''
+  }
 }
