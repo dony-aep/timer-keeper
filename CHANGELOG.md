@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Delete is an icon button**: it sits next to Refresh instead of taking the full width of the panel while disabled.
 - **"Total" instead of "Total tracked"** on the first Dashboard card, so the label fits on one line.
 - **Dashboard summary laid out for narrow panels**: Total takes the full first row with a larger number, and Today and Projects share the row below. From 400 px wide the three sit in one row again. The numbers stay at 18 px instead of shrinking to 14 px in narrow panels.
-- **Easier-to-read secondary text**: labels, section titles, hints and the footer use a lighter grey, which now reaches a 4.6:1 contrast on every panel surface (it was 2.8:1 on buttons and rows). Body text is a step lighter too, so the three levels of grey stay distinct.
+- **Easier-to-read secondary text**: labels, section titles, hints and the footer use a lighter grey, which now reaches at least 4.6:1 contrast on the panel background, cards, buttons and rows (it was 2.8:1 on buttons and rows). Body text is a step lighter too, so the three levels of grey stay distinct.
 - **Version card in Help**: its button now sits under the text, so the status reads on one line in a narrow panel.
 
 ### Fixed

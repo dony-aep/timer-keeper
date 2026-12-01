@@ -39,7 +39,7 @@ Hasta la versión 3 se llamaba «AE TimerKeeper». La versión 4 la reconstruyó
 - El tiempo por proyecto en una dona o en barras, de los 5 primeros o de todos. Haz clic en el cuadradito de un proyecto en la leyenda de la dona para darle un color.
 
 ### Actualizaciones y ayuda
-- El pie muestra la versión instalada. Timer Keeper consulta GitHub Releases como máximo una vez al día, y la versión se convierte en un botón **Update vX.Y.Z** cuando hay una más nueva. Para comprobarlo al momento, haz clic en la versión, usa **Check now** en la ayuda o **Check for Updates** en el menú del panel. Sin conexión no muestra ningún error.
+- El pie muestra la versión instalada. Timer Keeper consulta GitHub Releases como máximo una vez al día, y la versión se convierte en un botón **Update vX.Y.Z** cuando hay una más nueva. Si esa consulta diaria no puede conectarse, el panel no muestra nada. Para comprobarlo al momento, haz clic en la versión, usa **Check now** en la ayuda o **Check for Updates** en el menú del panel; una comprobación manual sí te avisa si no pudo conectarse.
 - El icono de ayuda abre el estado de la versión, una guía corta, un acceso a la carpeta de tus datos y la documentación en línea.
 - **Refresh Timer Keeper**, en el menú del panel, recarga el panel.
 

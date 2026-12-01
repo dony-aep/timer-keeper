@@ -19,7 +19,7 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
 - **Delete es un botón de icono**: está junto a Refresh, en vez de ocupar todo el ancho del panel mientras está deshabilitado.
 - **«Total» en vez de «Total tracked»** en la primera tarjeta del Dashboard, para que la etiqueta quepa en una línea.
 - **Resumen del Dashboard pensado para paneles estrechos**: Total ocupa toda la primera fila con una cifra más grande, y Today y Projects comparten la fila de abajo. Desde 400 px de ancho las tres vuelven a ir en una fila. Las cifras se quedan en 18 px en vez de bajar a 14 px en paneles estrechos.
-- **Textos secundarios más legibles**: etiquetas, títulos de sección, indicaciones y el pie usan un gris más claro, que ahora llega a un contraste de 4,6:1 en todas las superficies del panel (era de 2,8:1 sobre botones y filas). El texto normal también sube un escalón, así los tres niveles de gris siguen distinguiéndose.
+- **Textos secundarios más legibles**: etiquetas, títulos de sección, indicaciones y el pie usan un gris más claro, que ahora llega a un contraste de al menos 4,6:1 sobre el fondo del panel, las tarjetas, los botones y las filas (era de 2,8:1 sobre botones y filas). El texto normal también sube un escalón, así los tres niveles de gris siguen distinguiéndose.
 - **Tarjeta de versión en la ayuda**: el botón va debajo del texto, así el estado se lee en una línea con el panel estrecho.
 
 ### Corregido

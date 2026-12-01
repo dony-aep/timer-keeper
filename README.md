@@ -39,7 +39,7 @@ Up to version 3 it was called "AE TimerKeeper". Version 4 rebuilt it from scratc
 - Time per project as a donut or as bars, for the top 5 or for all of them. Click a project's square in the donut legend to give it a color.
 
 ### Updates and help
-- The footer shows the installed version. Timer Keeper checks GitHub Releases at most once a day, and the version turns into an **Update vX.Y.Z** button when a newer one is out. To check right away, click the version, use **Check now** in Help or **Check for Updates** in the panel menu. Without a connection it fails silently.
+- The footer shows the installed version. Timer Keeper checks GitHub Releases at most once a day, and the version turns into an **Update vX.Y.Z** button when a newer one is out. If that daily check can't connect, the panel shows nothing. To check right away, click the version, use **Check now** in Help or **Check for Updates** in the panel menu; a manual check tells you when it couldn't connect.
 - The help icon opens the version status, a short guide, a shortcut to your data folder and the online documentation.
 - **Refresh Timer Keeper**, in the panel menu, reloads the panel.
 

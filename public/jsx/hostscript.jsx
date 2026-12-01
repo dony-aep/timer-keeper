@@ -750,7 +750,9 @@ $.global.TimerKeeper = (function () {
      * Un diálogo de AE, porque se ve aunque el panel esté oculto detrás de otra pestaña.
      * Con save guarda antes el proyecto, solo si ya tiene archivo (uno sin guardar abriría
      * «Guardar como» encima del aviso) y si es el del presupuesto: el último segundo del
-     * proyecto anterior se cuenta cuando AE ya abrió el siguiente.
+     * proyecto anterior se cuenta cuando AE ya abrió el siguiente. La comparación es exacta
+     * porque el panel recibió la ruta de este mismo fsName; ignorar mayúsculas confundiría
+     * dos proyectos distintos en un disco que sí las distingue.
      * @param {String} path fsName del proyecto que llegó al presupuesto
      * @param {String} title
      * @param {Boolean} save
@@ -759,22 +761,26 @@ $.global.TimerKeeper = (function () {
     api.budgetReached = function (path, title, save) {
         var saved = false;
         var otherProject = false;
+        var saveFailed = false;
         if (save) {
             try {
                 var file = app.project ? app.project.file : null;
-                if (file && file.fsName.toLowerCase() === String(path).toLowerCase()) {
+                if (file && file.fsName === String(path)) {
                     app.project.save();
                     saved = true;
                 } else if (file) {
                     otherProject = true;
                 }
             } catch (e) {
+                saveFailed = true;
                 $.writeln("TimerKeeper: error guardando al llegar al presupuesto: " + e.message);
             }
         }
         var message = "You reached the time budget for " + title + ".";
         if (saved) {
             message += "\nThe project was saved.";
+        } else if (saveFailed) {
+            message += "\nThe project could not be saved. Save it from the File menu.";
         } else if (otherProject) {
             message += "\nIt was not saved because another project is open now.";
         } else if (save) {
