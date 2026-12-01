@@ -148,7 +148,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={{ push }}>
       <NoticeBridge />
       {children}
-      <div className={styles.viewport} aria-live="polite" aria-label="Notifications">
+      {/* top-layer: react-aria no lo trata como fuera de un modal abierto (clics, foco y
+          aria-hidden). Sin él, la X de un toast cerraba el modal de debajo. */}
+      <div className={styles.viewport} aria-live="polite" aria-label="Notifications" data-react-aria-top-layer>
         {toasts.map((toast) => (
           <div
             key={toast.id}

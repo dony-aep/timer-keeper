@@ -5,6 +5,11 @@ Todos los cambios notables de Timer Keeper se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/spec/v2.0.0.html).
 
+## [Sin publicar]
+
+### Corregido
+- **Cerrar una notificación cerraba el diálogo de debajo**: con la ayuda u otro diálogo abierto, hacer clic en la X de una notificación cerraba el diálogo y dejaba la notificación. Los clics en las notificaciones ya no cuentan como clics fuera del diálogo.
+
 ## [4.2.2] - 2026-11-19
 
 ### Corregido
