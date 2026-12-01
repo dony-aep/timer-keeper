@@ -2,7 +2,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
 [![Español](https://img.shields.io/badge/Idioma-Español-red.svg)](README_ES.md)
-[![Version](https://img.shields.io/badge/version-4.2.2-white.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.3.0-white.svg)](CHANGELOG.md)
 [![After Effects](https://img.shields.io/badge/After%20Effects-2022%2B-9999ff.svg)](#compatibility)
 [![CEP](https://img.shields.io/badge/CEP-11-555.svg)](#compatibility)
 [![Stack](https://img.shields.io/badge/React%2019%20·%20TypeScript%20·%20Vite-1e1e1e.svg)](#tech-stack)
@@ -15,10 +15,13 @@ Timer Keeper is an After Effects panel that records how long you work on each pr
 Up to version 3 it was called "AE TimerKeeper". Version 4 rebuilt it from scratch as Timer Keeper.
 
 ## Current version
-**v4.2.2** - Text and icons display correctly when the panel is installed for all users. See [CHANGELOG.md](CHANGELOG.md).
+**v4.3.0** - A time budget per project, the version status in the footer, new icons and a rewritten Help. See [CHANGELOG.md](CHANGELOG.md).
 
-## What's new in v4.2.2
-- **Fixed:** installed for all users, in `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions` (where the aescripts ZXP Installer can put it), the panel loaded none of its fonts: the text showed in a serif font and each icon showed its name, such as `play_arrow`.
+## What's new in v4.3.0
+- **Added:** a time budget per project. Give the open project a number of hours and a bar shows what is left. When it runs out, After Effects shows an alert, even with the panel hidden, and can save the project.
+- **Added:** the footer always shows the installed version and whether it is up to date. Help opens with the same status and a **Check now** button.
+- **Changed:** Lucide icons, a shorter Help, empty lists that say what to do next, a Dashboard summary that fits narrow panels, and lighter secondary text that is easier to read.
+- **Fixed:** closing a notification no longer closes the dialog behind it, and Total no longer gets cut off in narrow panels.
 
 ## Features
 

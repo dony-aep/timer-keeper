@@ -5,7 +5,7 @@ Todos los cambios notables de Timer Keeper se documentan en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/spec/v2.0.0.html).
 
-## [Sin publicar]
+## [4.3.0] - 2026-12-01
 
 ### Añadido
 - **Presupuesto de tiempo por proyecto**: bajo el nombre del proyecto, **Set time budget** recoge las horas que quieres dedicar al proyecto entero, contando el tiempo ya registrado (**Whole project**), o las horas que se suman a ese tiempo (**Add to tracked**). Una línea bajo la opción la explica con las cifras del proyecto abierto. Una barra y el tiempo restante siguen al timer segundo a segundo, y al agotarse el presupuesto se cuenta lo que se pasa. Al llegar a cero, After Effects abre un aviso, que se ve aunque el panel esté oculto detrás de otra pestaña, junto con una notificación en el panel. El aviso salta una vez por presupuesto; vuelve a activarse con un Reset, o cuando la pausa por inactividad descuenta tiempo y el proyecto queda otra vez por debajo del presupuesto. En el menú del panel, **When the time budget runs out** puede además guardar el proyecto en ese momento, siempre que siga siendo el proyecto abierto en After Effects.
@@ -17,10 +17,8 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
 - **Ayuda reescrita**: más corta, agrupada en Tracking time, Projects, Dashboard y Your data, con una línea por control junto a su icono. Ahora explica la pausa por inactividad y los colores de proyecto, dice que se guarda cada 30 segundos y da la ruta del archivo de datos. Ya no aconseja pausar antes de cambiar de proyecto, porque el panel lo hace solo. También desaparecen el botón Close y el pie: la ayuda se cierra con la X, con Escape o con un clic fuera, y el enlace a la documentación es ahora su última sección.
 - **Las listas vacías dicen qué hacer**: sin nada registrado, la lista de proyectos pide abrir un proyecto y pulsar Start, y el Dashboard pide arrancar el timer en un proyecto. Una búsqueda sin resultados lo dice con su propio mensaje.
 - **Delete es un botón de icono**: está junto a Refresh, en vez de ocupar todo el ancho del panel mientras está deshabilitado.
-- **«Total» en vez de «Total tracked»** en la primera tarjeta del Dashboard, para que la etiqueta quepa en una línea.
-- **Resumen del Dashboard pensado para paneles estrechos**: Total ocupa toda la primera fila con una cifra más grande, y Today y Projects comparten la fila de abajo. Desde 400 px de ancho las tres vuelven a ir en una fila. Las cifras se quedan en 18 px en vez de bajar a 14 px en paneles estrechos.
+- **Resumen del Dashboard pensado para paneles estrechos**: la primera tarjeta se llama ahora Total en vez de «Total tracked» y ocupa toda la primera fila con una cifra más grande, y Today y Projects comparten la fila de abajo. Desde 400 px de ancho las tres vuelven a ir en una fila. Las cifras se quedan en 18 px en vez de bajar a 14 px en paneles estrechos.
 - **Textos secundarios más legibles**: etiquetas, títulos de sección, indicaciones y el pie usan un gris más claro, que ahora llega a un contraste de al menos 4,6:1 sobre el fondo del panel, las tarjetas, los botones y las filas (era de 2,8:1 sobre botones y filas). El texto normal también sube un escalón, así los tres niveles de gris siguen distinguiéndose.
-- **Tarjeta de versión en la ayuda**: el botón va debajo del texto, así el estado se lee en una línea con el panel estrecho.
 
 ### Corregido
 - **Cerrar una notificación cerraba el diálogo de debajo**: con la ayuda u otro diálogo abierto, hacer clic en la X de una notificación cerraba el diálogo y dejaba la notificación. Los clics en las notificaciones ya no cuentan como clics fuera del diálogo.

@@ -2,7 +2,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
 [![Español](https://img.shields.io/badge/Idioma-Español-red.svg)](README_ES.md)
-[![Versión](https://img.shields.io/badge/versión-4.2.2-white.svg)](CHANGELOG_ES.md)
+[![Versión](https://img.shields.io/badge/versión-4.3.0-white.svg)](CHANGELOG_ES.md)
 [![After Effects](https://img.shields.io/badge/After%20Effects-2022%2B-9999ff.svg)](#compatibilidad)
 [![CEP](https://img.shields.io/badge/CEP-11-555.svg)](#compatibilidad)
 [![Stack](https://img.shields.io/badge/React%2019%20·%20TypeScript%20·%20Vite-1e1e1e.svg)](#stack-tecnológico)
@@ -15,10 +15,13 @@ Timer Keeper es un panel de After Effects que registra cuánto tiempo trabajas e
 Hasta la versión 3 se llamaba «AE TimerKeeper». La versión 4 la reconstruyó desde cero como Timer Keeper.
 
 ## Versión actual
-**v4.2.2** - El texto y los iconos se ven bien con el panel instalado para todos los usuarios. Ver [CHANGELOG_ES.md](CHANGELOG_ES.md).
+**v4.3.0** - Presupuesto de tiempo por proyecto, el estado de la versión en el pie, iconos nuevos y la ayuda reescrita. Ver [CHANGELOG_ES.md](CHANGELOG_ES.md).
 
-## Novedades en v4.2.2
-- **Corregido:** instalado para todos los usuarios, en `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions` (donde lo puede poner el ZXP Installer de aescripts), el panel no cargaba ninguna de sus fuentes: el texto salía en serif y cada icono mostraba su nombre, como `play_arrow`.
+## Novedades en v4.3.0
+- **Añadido:** presupuesto de tiempo por proyecto. Dale horas al proyecto abierto y una barra muestra lo que queda. Al agotarse, After Effects muestra un aviso aunque el panel esté oculto, y puede guardar el proyecto.
+- **Añadido:** el pie muestra siempre la versión instalada y si está al día. La ayuda empieza con el mismo estado y un botón **Check now**.
+- **Cambiado:** iconos Lucide, una ayuda más corta, listas vacías que dicen qué hacer, un resumen del Dashboard que cabe en paneles estrechos y textos secundarios más claros y legibles.
+- **Corregido:** cerrar una notificación ya no cierra el diálogo de debajo, y el Total ya no se corta en paneles estrechos.
 
 ## Funciones
 

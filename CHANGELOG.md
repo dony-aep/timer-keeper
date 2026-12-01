@@ -5,7 +5,7 @@ All notable changes to Timer Keeper will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.3.0] - 2026-12-01
 
 ### Added
 - **Time budget per project**: under the project name, **Set time budget** takes the hours you want to spend on the whole project, counting the time already tracked (**Whole project**), or the hours to add on top of it (**Add to tracked**). A line under the choice explains it with the open project's own numbers. A bar and a "left" readout follow the timer second by second, and once the budget is used up the readout counts what goes over. When it runs out, After Effects opens an alert, which shows even with the panel hidden behind another tab, along with a notice in the panel. The alert fires once per budget; it arms again after a Reset, or when auto-pause takes idle time off and the project drops back under the budget. In the panel menu, **When the time budget runs out** can also save the project at that moment, as long as it is still the project open in After Effects.
@@ -17,14 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Help rewritten**: shorter, grouped by Tracking time, Projects, Dashboard and Your data, one line per control next to its icon. It now covers auto-pause when idle and project colors, says that saving happens every 30 seconds, and gives the data file's path. The old tip to pause before switching projects is gone, since the panel already does it. The Close button and the footer are gone too: the X, Escape or a click outside close Help, and the documentation link is now its last section.
 - **Empty lists tell you what to do**: with nothing tracked yet, the project list says to open a project and press Start, and the Dashboard says to start the timer on a project. A search with no results says so with its own message.
 - **Delete is an icon button**: it sits next to Refresh instead of taking the full width of the panel while disabled.
-- **"Total" instead of "Total tracked"** on the first Dashboard card, so the label fits on one line.
-- **Dashboard summary laid out for narrow panels**: Total takes the full first row with a larger number, and Today and Projects share the row below. From 400 px wide the three sit in one row again. The numbers stay at 18 px instead of shrinking to 14 px in narrow panels.
+- **Dashboard summary laid out for narrow panels**: the first card is now labeled Total instead of "Total tracked" and takes the full first row with a larger number, and Today and Projects share the row below. From 400 px wide the three sit in one row again. The numbers stay at 18 px instead of shrinking to 14 px in narrow panels.
 - **Easier-to-read secondary text**: labels, section titles, hints and the footer use a lighter grey, which now reaches at least 4.6:1 contrast on the panel background, cards, buttons and rows (it was 2.8:1 on buttons and rows). Body text is a step lighter too, so the three levels of grey stay distinct.
-- **Version card in Help**: its button now sits under the text, so the status reads on one line in a narrow panel.
 
 ### Fixed
 - **Closing a notification closed the dialog behind it**: with Help or another dialog open, clicking the X of a notification on top closed the dialog and left the notification. Clicks on notifications no longer count as clicks outside the dialog.
-- **Total cut off in the Dashboard**: in a panel about 320 px wide, Total showed as «88:29:…» and Today as «00:00:…». Both now show in full down to the panel's 250 px minimum.
+- **Total cut off in the Dashboard**: in a panel about 320 px wide, Total showed as "88:29:…" and Today as "00:00:…". Both now show in full down to the panel's 250 px minimum.
 - **Donut far from its legend in wide panels**: with the ring beside the list, the ring sat in the vertical middle of the section while the legend started at the top. Both now start at the top.
 - **Dashboard readouts at different heights**: when the panel was narrow, the "Total tracked" label took two lines and its time sat lower than "Today" and "Projects". The three values now line up at the bottom of their cards.
 
