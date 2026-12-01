@@ -10,16 +10,38 @@
 
 > **[Read in English](README.md) | Leer en Español**
 
-## Descripción
-Timer Keeper es una extensión para Adobe After Effects que rastrea el tiempo que dedicas a cada proyecto. Detecta qué proyecto está abierto, mantiene un registro de tiempo acumulado por proyecto (y por día), y te ofrece un dashboard monocromático para ver realmente en qué se fueron tus horas — sin cronómetro manual, sin hojas de cálculo.
+Timer Keeper es un panel de After Effects que registra cuánto tiempo trabajas en cada proyecto. Sigue el proyecto que tienes abierto, guarda un total y un registro por día de cada uno, y muestra en un dashboard en qué se fue el tiempo.
 
-Antes distribuida como "AE TimerKeeper", la extensión fue reconstruida desde cero como **Timer Keeper**.
+Hasta la versión 3 se llamaba «AE TimerKeeper». La versión 4 la reconstruyó desde cero como Timer Keeper.
 
-## Versión Actual
+## Versión actual
 **v4.2.2** - El texto y los iconos se ven bien con el panel instalado para todos los usuarios. Ver [CHANGELOG_ES.md](CHANGELOG_ES.md).
 
 ## Novedades en v4.2.2
 - **Corregido:** instalado para todos los usuarios, en `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions` (donde lo puede poner el ZXP Installer de aescripts), el panel no cargaba ninguna de sus fuentes: el texto salía en serif y cada icono mostraba su nombre, como `play_arrow`.
+
+## Funciones
+
+### Timer
+- **Start** y **Pause** cronometran el proyecto abierto en After Effects. Un proyecto sin título no se registra hasta que lo guardas, y tampoco uno que After Effects está convirtiendo desde una versión anterior.
+- Al abrir otro proyecto, el timer pausa el anterior. Sigue contando si el nuevo ya tiene tiempo, y espera a **Start** si no.
+- **Presupuesto de tiempo:** bajo el nombre del proyecto, **Set time budget** le da al proyecto abierto un número de horas, ya sea para el proyecto entero (**Whole project**, el tiempo registrado cuenta) o para sumar a lo registrado (**Add to tracked**). Una barra muestra lo que queda. Al agotarse, After Effects muestra un aviso aunque el panel esté oculto detrás de otra pestaña, y el menú del panel puede además guardar el proyecto en ese momento.
+- **Auto-pause when idle**, en el menú del panel: tras 5, 10, 15 o 30 minutos sin teclado ni ratón, el timer se pausa y descuenta ese tiempo. Se reanuda cuando vuelves al mismo proyecto. Viene desactivada.
+- Las flechas junto al reloj cambian entre `HH:MM:SS` y una duración escrita.
+
+### Proyectos
+- Búsqueda por nombre. Doble clic en un proyecto, o Enter sobre él, para abrirlo en After Effects.
+- Selecciona un proyecto para ponerlo a cero con **Reset** o borrarlo con el icono de la papelera. Las dos cosas piden pausar el timer, piden confirmación y no se pueden deshacer.
+- El icono de actualizar pausa el timer y vuelve a cargar tus datos del disco.
+
+### Dashboard
+- **Total**, **Today** (empieza de nuevo a medianoche) y el número de proyectos.
+- El tiempo por proyecto en una dona o en barras, de los 5 primeros o de todos. Haz clic en el cuadradito de un proyecto en la leyenda de la dona para darle un color.
+
+### Actualizaciones y ayuda
+- El pie muestra la versión instalada. Timer Keeper consulta GitHub Releases como máximo una vez al día, y la versión se convierte en un botón **Update vX.Y.Z** cuando hay una más nueva. Para comprobarlo al momento, haz clic en la versión, usa **Check now** en la ayuda o **Check for Updates** en el menú del panel. Sin conexión no muestra ningún error.
+- El icono de ayuda abre el estado de la versión, una guía corta, un acceso a la carpeta de tus datos y la documentación en línea.
+- **Refresh Timer Keeper**, en el menú del panel, recarga el panel.
 
 ## Instalación
 
@@ -40,7 +62,7 @@ Cada [release](https://github.com/dony-aep/timer-keeper/releases/latest) incluye
 2. Descomprime el zip de la release y copia en ese directorio la carpeta `com.donyaep.TimerKeeper` que viene dentro.
 3. Inicia After Effects y abre la extensión desde **Ventana > Extensiones > Timer Keeper**.
 
-> Si tenías instalada "AE TimerKeeper" (`com.dony.aetimerkeeper`), elimínala de ambas carpetas de extensiones CEP — la nueva extensión usa un ID distinto y se trata como una instalación separada. Tu tiempo registrado no se pierde: vive en `Documents/Adobe/TimerData/` y se migra automáticamente en la primera carga.
+> Si tenías instalada «AE TimerKeeper» (`com.dony.aetimerkeeper`), elimínala de ambas carpetas de extensiones CEP: la nueva extensión usa un ID distinto y se trata como una instalación separada. Tu tiempo registrado no se pierde: vive en `Documents/Adobe/TimerData/` y se migra automáticamente en la primera carga.
 
 > Las builds de desarrollo sin firmar requieren activar el modo debug de CEP una vez. En Windows, haz doble clic en `Add Keys.reg`, que viene en el zip de la release, o ejecuta:
 > ```
@@ -51,7 +73,18 @@ Cada [release](https://github.com/dony-aep/timer-keeper/releases/latest) incluye
 > defaults write com.adobe.CSXS.11 PlayerDebugMode 1 && killall cfprefsd
 > ```
 
-### Para desarrolladores (compilar desde el código fuente)
+## Tus datos
+Tu tiempo se guarda en `Documents/Adobe/TimerData/timerData.json`: cada 30 segundos mientras el timer cuenta, y cada vez que pausas, cambias de proyecto o cierras el panel. Cada guardado escribe antes un archivo temporal y conserva la versión anterior como `timerData.bak.json`, que el panel carga si el principal falta o está dañado. Los archivos de versiones anteriores se migran la primera vez que abres el panel, con una copia de respaldo escrita antes de la migración.
+
+## Compatibilidad
+| Requisito | Mínimo |
+|---|---|
+| After Effects | 2022 (22.0) |
+| Runtime CEP | 11 (Chromium 88) |
+
+> Probada en Windows 11 con After Effects 2026. Las versiones 4.x anteriores también se probaron en macOS 12 Monterey con After Effects 2022.
+
+## Para desarrolladores
 Requiere **Node.js 20.19+ o 22.12+** (requisito de Vite 8).
 
 ```bash
@@ -63,63 +96,17 @@ npm run package    # build + zip de dist/ en releases/ para distribución
 npm run sign       # build + .zxp firmado en releases/ (requiere ZXPSignCmd y un certificado)
 ```
 
-Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
+Tras `npm run deploy`, recarga el panel con **Refresh Timer Keeper** en su menú. Reinicia After Effects si cambió `public/jsx/hostscript.jsx` o el manifest: recargar el panel no vuelve a cargar el script del host.
 
-## Stack Tecnológico
+### Stack tecnológico
 - UI en **React 19** + **TypeScript**, compilada con **Vite** (`build.target: chrome88`).
 - **react-aria-components** para controles accesibles y navegables por teclado.
-- **CSS Modules** + tokens de diseño (sin Tailwind), tema monocromático "de instrumento".
-- Fuentes e iconos empaquetados localmente (Google Sans Flex + iconos Lucide como SVG en línea) — offline, sin CDN.
+- **CSS Modules** + tokens de diseño (sin Tailwind), tema monocromático «de instrumento».
+- Fuentes e iconos empaquetados localmente (Google Sans Flex + iconos Lucide como SVG en línea), así el panel funciona sin conexión.
 - Lógica host en **ExtendScript** (`public/jsx/hostscript.jsx`, bajo el namespace `$.global.TimerKeeper`) conectada a la UI vía `CSInterface.evalScript`.
 
-## Compatibilidad
-| Requisito | Mínimo |
-|---|---|
-| After Effects | 2022 (22.0) |
-| Runtime CEP | 11 (Chromium 88) |
-
-> El piso se elevó a After Effects 22.0 para alinearse con el resto de la línea actual de extensiones y su stack de UI moderno.
-
-> Probada en Windows 11 con After Effects 2026 y en macOS 12 Monterey con After Effects 2022.
-
-## Características Principales
-- **Seguimiento en tiempo real:** inicia/pausa el timer para el proyecto actual con un clic; el tiempo se guarda mientras corre (cada 30 s, y cada vez que pausas, cambias de proyecto o cierras el panel).
-- **Detección automática de proyecto:** pausa el proyecto anterior y auto-inicia el recién abierto si ya tiene tiempo registrado; pausa preventiva para proyectos sin guardar o en conversión de versión.
-- **Lista de proyectos:** búsqueda por nombre, doble clic para abrir un proyecto (e iniciar su cronometraje), eliminar un proyecto y sus datos, actualizar desde disco.
-- **Reiniciar:** borra el tiempo acumulado del proyecto seleccionado (con confirmación).
-- **Presupuesto de tiempo:** las horas que piensas dedicar a un proyecto, contadas contra su total. Una barra muestra lo que queda y, al agotarse, After Effects muestra un aviso (y puede guardar el proyecto) aunque el panel esté oculto.
-- **Pausa automática por inactividad:** opcional y desactivada por defecto. Pausa el timer tras 5 a 30 minutos sin teclado ni ratón, descuenta ese tiempo y reanuda cuando vuelves al mismo proyecto.
-- **Alternador de formato de tiempo:** cambia entre `HH:MM:SS` y un formato de duración descriptivo.
-- **Dashboard:** tiempo total registrado, tiempo de hoy (real, por día calendario), número de proyectos, y una distribución en dona o en barras horizontales con alternador Top 5 / Todos. Cada proyecto puede tener su propio color.
-- **Modal de ayuda:** guía de uso, atajo "Abrir Ubicación de Datos", y enlace de contacto/documentación.
-- **Notificaciones toast** para advertencias (p. ej. "pausa antes de reiniciar") y confirmaciones.
-- **Notificaciones de actualización:** consulta GitHub Releases (como máximo una vez al día). El pie muestra siempre la versión instalada y se convierte en un botón **Update vX.Y.Z** cuando hay una más nueva; hacer clic en la versión, en **Check now** dentro de la ayuda o en "Check for Updates" del menú flyout lo comprueba al momento. Totalmente silencioso sin conexión.
-- **Menú flyout:** refrescar, buscar actualizaciones y abrir documentación, directamente desde el menú del panel.
-
-## Uso
-1. Abre Adobe After Effects.
-2. Ve a **Ventana > Extensiones > Timer Keeper**.
-3. **Pestaña Timer:**
-   - Haz clic en **Start** para comenzar a rastrear el proyecto actualmente abierto, **Pause** para detenerlo.
-   - Selecciona un proyecto en la lista y haz clic en **Reset** para borrar su tiempo, o **Delete** para eliminarlo (ambos requieren pausar el timer primero).
-   - Usa el campo de búsqueda para filtrar la lista de proyectos; haz doble clic (o presiona Enter) en un proyecto para abrirlo en After Effects e iniciar su cronometraje.
-   - Haz clic en el icono de intercambio junto al display de tiempo para alternar entre `HH:MM:SS` y un formato descriptivo.
-   - Haz clic en **Set time budget** bajo el nombre del proyecto para darle al proyecto abierto un total de horas, ya sea para el proyecto entero (**Whole project**, el tiempo registrado cuenta) o para sumar horas a lo registrado (**Add to tracked**).
-4. **Pestaña Dashboard:**
-   - Revisa el tiempo total registrado, el tiempo de hoy, y el número de proyectos rastreados.
-   - Alterna entre **Top 5** y **Todos** los proyectos en la vista de distribución.
-   - Haz clic en el cuadradito de un proyecto en la leyenda de la dona para elegir su color, o en **Automatic** para volver al gris.
-5. **Ayuda:** haz clic en el icono de ayuda en el pie para ver el estado de la versión, una guía de uso, acceso rápido a la carpeta de tu archivo de datos y la documentación en línea.
-6. **Menú flyout:** abre el menú del panel (arriba a la derecha) para actualizar la lista de proyectos, activar **Auto-pause when idle**, elegir qué pasa **When the time budget runs out** o abrir la documentación en línea.
-
-## Datos
-Los datos del temporizador se guardan como JSON en `Documents/Adobe/TimerData/timerData.json`, escrito por el panel a través de un archivo temporal, conservando la versión anterior como `timerData.bak.json`. Los formatos antiguos de versiones anteriores se detectan y migran automáticamente la primera vez que abres la extensión, con una copia de respaldo escrita antes de la migración.
-
-## Historial de Versiones
-Para el historial detallado de versiones y registro de cambios, consulta [CHANGELOG_ES.md](CHANGELOG_ES.md).
+## Historial de cambios
+Los cambios de cada versión están en [CHANGELOG_ES.md](CHANGELOG_ES.md).
 
 ## Soporte
-Si necesitas ayuda o quieres proporcionar retroalimentación, puedes contactarme aquí:
-[https://donyaep.vercel.app/](https://donyaep.vercel.app/)
-
-¡Disfruta la extensión y mantente al tanto del tiempo de tus proyectos!
+Para ayuda o comentarios: [https://donyaep.vercel.app/](https://donyaep.vercel.app/)
