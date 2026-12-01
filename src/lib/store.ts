@@ -4,7 +4,7 @@
  * safe to drive from React state and easy to unit-test.
  */
 
-import type { ProjectEntry, StoreV2 } from '../types/data'
+import type { ProjectBudget, ProjectEntry, StoreV2 } from '../types/data'
 import { parseFormattedTime } from './time'
 
 /** Where a parsed store originated, so the caller can decide whether to back up + rewrite. */
@@ -76,6 +76,14 @@ function isHexColor(value: unknown): value is string {
   return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
 }
 
+function sanitizeBudget(raw: unknown): ProjectBudget | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const b = raw as Record<string, unknown>
+  const seconds = toNonNegNumber(b.seconds)
+  if (!(seconds > 0)) return undefined
+  return { seconds, notified: b.notified === true }
+}
+
 /** Pass a v2 projects array through, sanitizing each entry. */
 function sanitizeV2(projectsRaw: unknown[]): StoreV2 {
   const projects: ProjectEntry[] = []
@@ -96,6 +104,8 @@ function sanitizeV2(projectsRaw: unknown[]): StoreV2 {
       daily: sanitizeDaily(p.daily),
     }
     if (isHexColor(p.color)) entry.color = p.color.toLowerCase()
+    const budget = sanitizeBudget(p.budget)
+    if (budget) entry.budget = budget
     projects.push(entry)
   }
   return { version: 2, projects }
@@ -238,18 +248,24 @@ export function creditTime(
   return { version: 2, projects }
 }
 
-/** Reset a project's accumulated time (total + all daily buckets) to zero, keeping the entry. */
+/**
+ * Reset a project's accumulated time (total + all daily buckets) to zero, keeping the entry.
+ * El presupuesto se conserva y vuelve a avisar, porque el proyecto empieza de cero.
+ */
 export function resetProject(store: StoreV2, path: string): StoreV2 {
   const idx = store.projects.findIndex((p) => p.path === path)
   if (idx < 0) return store
   const projects = store.projects.slice()
-  projects[idx] = { ...projects[idx], totalSeconds: 0, daily: {} }
+  const entry = projects[idx]
+  projects[idx] = { ...entry, totalSeconds: 0, daily: {} }
+  if (entry.budget) projects[idx].budget = { ...entry.budget, notified: false }
   return { version: 2, projects }
 }
 
 /**
  * Descuenta segundos ya acreditados, por día (lo usa la pausa por inactividad). Solo resta
  * lo que ese día tenía, así que el total nunca baja más de lo que se quitó de verdad.
+ * Si el aviso del presupuesto saltó con tiempo que ahora se quita, vuelve a quedar activo.
  */
 export function removeTime(store: StoreV2, path: string, perDay: Record<string, number>): StoreV2 {
   const idx = store.projects.findIndex((p) => p.path === path)
@@ -268,7 +284,11 @@ export function removeTime(store: StoreV2, path: string, perDay: Record<string, 
   }
   if (removed === 0) return store
   const projects = store.projects.slice()
-  projects[idx] = { ...entry, daily, totalSeconds: Math.max(0, roundMs(entry.totalSeconds - removed)) }
+  const total = Math.max(0, roundMs(entry.totalSeconds - removed))
+  projects[idx] = { ...entry, daily, totalSeconds: total }
+  if (entry.budget?.notified && total < entry.budget.seconds) {
+    projects[idx].budget = { ...entry.budget, notified: false }
+  }
   return { version: 2, projects }
 }
 
@@ -280,6 +300,42 @@ export function setProjectColor(store: StoreV2, path: string, color: string | nu
   const projects = store.projects.slice()
   projects[idx] = color === null ? rest : { ...rest, color: color.toLowerCase() }
   return { version: 2, projects }
+}
+
+/**
+ * Fija el presupuesto en segundos totales del proyecto, o lo quita con null. Uno que ya
+ * está superado al fijarlo cuenta como avisado: no tiene sentido saltar en ese momento.
+ */
+export function setProjectBudget(store: StoreV2, path: string, seconds: number | null): StoreV2 {
+  const idx = store.projects.findIndex((p) => p.path === path)
+  if (idx < 0 || (seconds !== null && !(seconds > 0 && isFinite(seconds)))) return store
+  const { budget: _previous, ...rest } = store.projects[idx]
+  const projects = store.projects.slice()
+  if (seconds === null) {
+    projects[idx] = rest
+  } else {
+    const total = Math.round(seconds)
+    projects[idx] = { ...rest, budget: { seconds: total, notified: rest.totalSeconds >= total } }
+  }
+  return { version: 2, projects }
+}
+
+export function markBudgetNotified(store: StoreV2, path: string): StoreV2 {
+  const idx = store.projects.findIndex((p) => p.path === path)
+  const budget = idx >= 0 ? store.projects[idx].budget : undefined
+  if (!budget || budget.notified) return store
+  const projects = store.projects.slice()
+  projects[idx] = { ...projects[idx], budget: { ...budget, notified: true } }
+  return { version: 2, projects }
+}
+
+/**
+ * True la primera vez que el proyecto llega a su presupuesto. `unflushedSeconds` es lo
+ * contado que todavía no se volcó al almacén (se vuelca cada 30 s).
+ */
+export function isBudgetJustReached(entry: ProjectEntry | undefined, unflushedSeconds: number): boolean {
+  const budget = entry?.budget
+  return !!budget && !budget.notified && entry.totalSeconds + unflushedSeconds >= budget.seconds
 }
 
 /** Remove a project entirely. */
@@ -355,7 +411,13 @@ function mergeEntry(base: ProjectEntry | undefined, ours: ProjectEntry, disk: Pr
   }
   const color = base && ours.color !== base.color ? ours.color : disk.color
   if (color) merged.color = color
+  const budget = base && !sameBudget(ours.budget, base.budget) ? ours.budget : disk.budget
+  if (budget) merged.budget = budget
   return merged
+}
+
+function sameBudget(a: ProjectBudget | undefined, b: ProjectBudget | undefined): boolean {
+  return a?.seconds === b?.seconds && a?.notified === b?.notified
 }
 
 /**

@@ -1,0 +1,136 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tracked {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trackedLabel {
+  font-size: 12px;
+  color: var(--ink-mid);
+}
+
+.trackedValue {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-hi);
+}
+
+.toggleGroup {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+}
+
+.toggleButton {
+  flex: 1;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--ink-mid);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius-2) - 2px);
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.toggleButton[data-hovered] {
+  color: var(--ink-hi);
+}
+
+.toggleButton[data-selected] {
+  color: var(--key-ink);
+  background: var(--key-bg);
+}
+
+.toggleButton[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Pegada al selector: explica la opción elegida con las horas del proyecto abierto. */
+.explanation {
+  margin-top: -6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--ink-mid);
+}
+
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-hi);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-1);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-lo);
+}
+
+.input[data-focused] {
+  border-color: var(--line-strong);
+}
+
+.input[data-focus-visible] {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.result {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.actions > button {
+  flex: none;
+}
+
+.spacer {
+  flex: 1;
+}

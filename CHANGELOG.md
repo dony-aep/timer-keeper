@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Time budget per project**: under the project name, **Set time budget** takes the hours you want to spend on the whole project, counting the time already tracked (**Whole project**), or the hours to add on top of it (**Add to tracked**). A line under the choice explains it with the open project's own numbers. A bar and a "left" readout follow the timer second by second, and once the budget is used up the readout counts what goes over. When it runs out, After Effects opens an alert, which shows even with the panel hidden behind another tab, along with a notice in the panel. The alert fires once per budget; it arms again after a Reset, or when auto-pause takes idle time off and the project drops back under the budget. In the panel menu, **When the time budget runs out** can also save the project at that moment, as long as it is still the project open in After Effects.
 - **Version in the footer**: the panel's footer always shows the installed version, with a check mark once a check has confirmed it is the latest. Click it to check again. When a newer release exists it turns into an **Update vX.Y.Z** button that opens the release page.
 - **Version status in Help**: Help opens with the installed version, whether it is up to date and how long ago it was checked, with a **Check now** button, or **Update vX.Y.Z** when there is a newer one.
 

@@ -8,6 +8,7 @@ y este proyecto se adhiere a [Versionado Semántico](https://semver.org/lang/es/
 ## [Sin publicar]
 
 ### Añadido
+- **Presupuesto de tiempo por proyecto**: bajo el nombre del proyecto, **Set time budget** recoge las horas que quieres dedicar al proyecto entero, contando el tiempo ya registrado (**Whole project**), o las horas que se suman a ese tiempo (**Add to tracked**). Una línea bajo la opción la explica con las cifras del proyecto abierto. Una barra y el tiempo restante siguen al timer segundo a segundo, y al agotarse el presupuesto se cuenta lo que se pasa. Al llegar a cero, After Effects abre un aviso, que se ve aunque el panel esté oculto detrás de otra pestaña, junto con una notificación en el panel. El aviso salta una vez por presupuesto; vuelve a activarse con un Reset, o cuando la pausa por inactividad descuenta tiempo y el proyecto queda otra vez por debajo del presupuesto. En el menú del panel, **When the time budget runs out** puede además guardar el proyecto en ese momento, siempre que siga siendo el proyecto abierto en After Effects.
 - **Versión en el pie**: el pie del panel muestra siempre la versión instalada, con una marca cuando un chequeo ha confirmado que es la última. Al hacer clic vuelve a comprobarlo. Si hay una release más nueva, se convierte en un botón **Update vX.Y.Z** que abre su página.
 - **Estado de la versión en la ayuda**: la ayuda empieza con la versión instalada, si está al día y hace cuánto se comprobó, con un botón **Check now**, o **Update vX.Y.Z** cuando hay una más nueva.
 

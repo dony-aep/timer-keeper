@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { ListBox, ListBoxItem } from 'react-aria-components'
 import { ArrowLeftRight, Clapperboard, FolderOpen, Pause, Play, RefreshCw, RotateCcw, Search, Trash2 } from 'lucide-react'
 import { useTimer, useTimerClock } from '../../context/TimerContext'
@@ -7,6 +7,8 @@ import { Button, IconButton } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 import { SearchField } from '../ui/SearchField'
 import { EmptyState } from '../ui/EmptyState'
+import { BudgetLine } from '../budget/BudgetLine'
+import { BudgetDialog } from '../budget/BudgetDialog'
 import { ConfirmDialog, type ConfirmRequest } from '../ui/ConfirmDialog'
 import { basename } from '../../lib/store'
 import { formatTime, formatDescriptive, readoutScale } from '../../lib/time'
@@ -84,18 +86,30 @@ export function TimerTab() {
     refresh,
     openProject,
     toggleTimeFormat,
+    setProjectBudget,
   } = useTimer()
   const { push } = useToasts()
 
   const [query, setQuery] = useState('')
   const [selectedPath, setSelectedPath] = useState<string | null>(null)
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
+  // Ruta con que se abrió el diálogo: si AE cambia de proyecto, se cierra en vez de guardar
+  // los valores en el proyecto nuevo.
+  const [budgetPath, setBudgetPath] = useState<string | null>(null)
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = q ? store.projects.filter((p) => p.title.toLowerCase().includes(q)) : store.projects
     return list
   }, [store.projects, query])
+
+  const currentEntry = currentProject
+    ? (store.projects.find((p) => p.path === currentProject.path) ?? null)
+    : null
+
+  useEffect(() => {
+    if (budgetPath !== null && budgetPath !== currentEntry?.path) setBudgetPath(null)
+  }, [budgetPath, currentEntry?.path])
 
   const selectedProject = selectedPath
     ? (store.projects.find((p) => p.path === selectedPath) ?? null)
@@ -162,6 +176,8 @@ export function TimerTab() {
           <Icon icon={Clapperboard} size={14} />
           <span className={styles.projectName}>{projectLabel}</span>
         </div>
+
+        {currentEntry ? <BudgetLine entry={currentEntry} onEdit={() => setBudgetPath(currentEntry.path)} /> : null}
 
         <div className={styles.transport}>
           <Button
@@ -253,6 +269,16 @@ export function TimerTab() {
       </section>
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
+      <BudgetDialog
+        entry={currentEntry}
+        isOpen={budgetPath !== null && budgetPath === currentEntry?.path}
+        onOpenChange={(open) => {
+          if (!open) setBudgetPath(null)
+        }}
+        onSave={(seconds) => {
+          if (budgetPath) setProjectBudget(budgetPath, seconds)
+        }}
+      />
     </div>
   )
 }

@@ -23,6 +23,9 @@ import {
   removeTime,
   resetProject as resetProjectFromStore,
   setProjectColor as setProjectColorInStore,
+  setProjectBudget as setProjectBudgetInStore,
+  markBudgetNotified,
+  isBudgetJustReached,
   sanitizePath,
   serializeStore,
   upsertProject,
@@ -36,6 +39,7 @@ import { nextPollDelay, sameSnapshot, TRIGGER_MIN_GAP_MS } from '../lib/polling'
 import { HOST_CALL_TIMEOUT_MS, withTimeout } from '../lib/withTimeout'
 import { getCepNode, startIdleSource } from '../lib/idleSource'
 import { decideIdle, formatIdleDuration, readIdleThreshold, spanByDay, writeIdleThreshold } from '../lib/idle'
+import { readBudgetAction, writeBudgetAction, type BudgetAction } from '../lib/budget'
 
 /** Milliseconds between UI ticks while the timer runs. */
 const TICK_MS = 1000
@@ -96,6 +100,11 @@ export interface TimerContextValue {
   /** Segundos sin actividad antes de pausar solo; 0 = desactivado (valor por defecto). */
   idleThreshold: number
   setIdleThreshold: (seconds: number) => void
+  /** Segundos totales del proyecto, contando lo ya trabajado; null lo quita. */
+  setProjectBudget: (path: string, seconds: number | null) => void
+  /** Qué pasa al llegar al presupuesto, además del aviso del panel. */
+  budgetAction: BudgetAction
+  setBudgetAction: (action: BudgetAction) => void
 }
 
 const TimerContext = createContext<TimerContextValue | null>(null)
@@ -161,6 +170,7 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   const [autoPausedPath, setAutoPausedPathState] = useState<string | null>(null)
   const [idleUnavailable, setIdleUnavailable] = useState(false)
   const [idleRestart, setIdleRestart] = useState(0)
+  const [budgetAction, setBudgetActionState] = useState<BudgetAction>(readBudgetAction)
 
   // --- Engine refs (read by intervals/listeners without stale closures) ---
   const storeRef = useRef<StoreV2>(EMPTY_STORE)
@@ -192,6 +202,9 @@ export function TimerProvider({ children }: { children: ReactNode }) {
   const idleThresholdRef = useRef(idleThreshold)
   const creditedRunRef = useRef(0)
   const idleFailuresRef = useRef(0)
+  const budgetActionRef = useRef(budgetAction)
+  // tick se define antes que el aviso; el ref evita reordenar los callbacks.
+  const budgetReachedRef = useRef<(path: string) => void>(() => {})
 
   const setConvertedPending = useCallback((v: CurrentProject | null) => {
     convertedPendingRef.current = v
@@ -324,7 +337,10 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     if (!path || !(seconds > 0)) return
     creditedRunRef.current += seconds
     pendingRef.current = addPending(pendingRef.current, dayKey(), seconds)
-    setLiveSeconds(pendingTotal(pendingRef.current))
+    const unflushed = pendingTotal(pendingRef.current)
+    setLiveSeconds(unflushed)
+    const entry = storeRef.current.projects.find((p) => p.path === path)
+    if (isBudgetJustReached(entry, unflushed)) budgetReachedRef.current(path)
     if (now - lastSaveRef.current >= SAVE_INTERVAL_MS) {
       lastSaveRef.current = now
       persist(flushPending())
@@ -565,6 +581,42 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     },
     [commitStore, persist],
   )
+
+  const setProjectBudget = useCallback(
+    (path: string, seconds: number | null) => {
+      // Con el tiempo pendiente volcado, un presupuesto ya superado se marca como avisado.
+      const next = setProjectBudgetInStore(flushPending(), path, seconds)
+      if (next === storeRef.current) return
+      commitStore(next)
+      persist(next)
+    },
+    [flushPending, commitStore, persist],
+  )
+
+  const setBudgetAction = useCallback((action: BudgetAction) => {
+    writeBudgetAction(action)
+    budgetActionRef.current = action
+    setBudgetActionState(action)
+  }, [])
+
+  const handleBudgetReached = useCallback(
+    (path: string) => {
+      const next = markBudgetNotified(flushPending(), path)
+      commitStore(next)
+      persist(next)
+      lastSaveRef.current = Date.now()
+      const title = currentTitleRef.current || basename(path)
+      const save = budgetActionRef.current === 'alert-save'
+      notify(`You reached the time budget for ${title}.`, 'warning')
+      // Sin await: alert() deja el hilo de AE esperando a que el usuario lo cierre.
+      void cep.evalTS(`budgetReached('${escapeForEval(path)}', '${escapeForEval(title)}', ${save})`)
+    },
+    [flushPending, commitStore, persist, notify, cep],
+  )
+
+  useEffect(() => {
+    budgetReachedRef.current = handleBudgetReached
+  }, [handleBudgetReached])
 
   const refresh = useCallback(async () => {
     if (runningRef.current) doPause(false)
@@ -849,6 +901,9 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       toggleTimeFormat,
       idleThreshold,
       setIdleThreshold,
+      setProjectBudget,
+      budgetAction,
+      setBudgetAction,
     }),
     [
       store,
@@ -869,6 +924,9 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       toggleTimeFormat,
       idleThreshold,
       setIdleThreshold,
+      setProjectBudget,
+      budgetAction,
+      setBudgetAction,
     ],
   )
 

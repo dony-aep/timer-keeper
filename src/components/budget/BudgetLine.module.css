@@ -1,0 +1,61 @@
+.setButton {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.remaining {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-hi);
+  white-space: nowrap;
+}
+
+.of {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-lo);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  height: 4px;
+  overflow: hidden;
+  background: var(--surface-3);
+  border-radius: 2px;
+}
+
+/* scaleX en vez de width: el segundero cambia la barra sin recalcular el layout. */
+.fill {
+  height: 100%;
+  background: var(--ink-mid);
+  transform-origin: left center;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+/* Pasado: la barra sube a la luminancia más alta que permiten los tokens y el texto pesa más. */
+.fillOver {
+  background: var(--ink-hi);
+}
+
+.over {
+  font-weight: 680;
+}

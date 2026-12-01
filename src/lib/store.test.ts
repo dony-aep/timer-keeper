@@ -19,6 +19,9 @@ import {
   setProjectColor,
   removeTime,
   rebaseOnMerged,
+  setProjectBudget,
+  markBudgetNotified,
+  isBudgetJustReached,
 } from './store'
 
 describe('parseStore - v2 passthrough', () => {
@@ -512,5 +515,78 @@ describe('project colors', () => {
     const { store } = parseStore(raw)
     expect(store.projects[0].color).toBe('#38bdf8')
     expect('color' in store.projects[1]).toBe(false)
+  })
+})
+
+describe('project budgets', () => {
+  const A = 'C:\p\A.aep'
+  const DAY = '2026-12-01'
+  const seed: StoreV2 = {
+    version: 2,
+    projects: [{ path: A, title: 'A.aep', totalSeconds: 5 * 3600, daily: { [DAY]: 5 * 3600 } }],
+  }
+
+  it('counts against the whole project, including time tracked before setting it', () => {
+    const s = setProjectBudget(seed, A, 20 * 3600)
+    expect(s.projects[0].budget).toEqual({ seconds: 20 * 3600, notified: false })
+    expect(isBudgetJustReached(s.projects[0], 15 * 3600 - 1)).toBe(false)
+    expect(isBudgetJustReached(s.projects[0], 15 * 3600)).toBe(true)
+    expect(seed.projects[0].budget).toBeUndefined()
+  })
+
+  it('a budget already exceeded when set does not fire', () => {
+    const s = setProjectBudget(seed, A, 3600)
+    expect(s.projects[0].budget?.notified).toBe(true)
+    expect(isBudgetJustReached(s.projects[0], 0)).toBe(false)
+  })
+
+  it('fires once: markBudgetNotified silences it', () => {
+    const s = markBudgetNotified(setProjectBudget(seed, A, 6 * 3600), A)
+    expect(isBudgetJustReached(s.projects[0], 3600)).toBe(false)
+    expect(markBudgetNotified(s, A)).toBe(s)
+  })
+
+  it('null removes the budget; invalid values and unknown paths are ignored', () => {
+    const s = setProjectBudget(setProjectBudget(seed, A, 7200), A, null)
+    expect('budget' in s.projects[0]).toBe(false)
+    expect(setProjectBudget(seed, A, 0)).toBe(seed)
+    expect(setProjectBudget(seed, A, Number.NaN)).toBe(seed)
+    expect(setProjectBudget(seed, 'C:\p\Z.aep', 7200)).toBe(seed)
+  })
+
+  it('tracking keeps the budget and reset re-arms it', () => {
+    const fired = markBudgetNotified(setProjectBudget(seed, A, 6 * 3600), A)
+    expect(creditTime(fired, A, 'A.aep', 5, DAY).projects[0].budget?.notified).toBe(true)
+    expect(resetProject(fired, A).projects[0].budget).toEqual({ seconds: 6 * 3600, notified: false })
+  })
+
+  it('removing idle time below the budget re-arms the alert; staying above keeps it fired', () => {
+    const fired = markBudgetNotified(setProjectBudget(seed, A, 5 * 3600 + 60), A)
+    const reached = creditTime(fired, A, 'A.aep', 120, DAY)
+    expect(removeTime(reached, A, { [DAY]: 300 }).projects[0].budget?.notified).toBe(false)
+    expect(removeTime(reached, A, { [DAY]: 30 }).projects[0].budget?.notified).toBe(true)
+  })
+
+  it('parseStore keeps a valid budget and drops a broken one', () => {
+    const raw = JSON.stringify({
+      version: 2,
+      projects: [
+        { path: A, title: 'A.aep', totalSeconds: 1, daily: {}, budget: { seconds: 3600, notified: true } },
+        { path: 'C:\p\B.aep', title: 'B.aep', totalSeconds: 1, daily: {}, budget: { seconds: -5 } },
+      ],
+    })
+    const { store } = parseStore(raw)
+    expect(store.projects[0].budget).toEqual({ seconds: 3600, notified: true })
+    expect('budget' in store.projects[1]).toBe(false)
+  })
+
+  it('mergeStores keeps the budget set by the instance that changed it', () => {
+    const base = seed
+    const ours = setProjectBudget(seed, A, 20 * 3600)
+    const disk = creditTime(seed, A, 'A.aep', 60, DAY)
+    const merged = mergeStores(base, ours, disk)
+    expect(merged.projects[0].budget).toEqual({ seconds: 20 * 3600, notified: false })
+    expect(merged.projects[0].totalSeconds).toBe(5 * 3600 + 60)
+    expect(mergeStores(base, disk, ours).projects[0].budget).toEqual({ seconds: 20 * 3600, notified: false })
   })
 })

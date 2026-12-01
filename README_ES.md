@@ -87,6 +87,7 @@ Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
 - **Detección automática de proyecto:** pausa el proyecto anterior y auto-inicia el recién abierto si ya tiene tiempo registrado; pausa preventiva para proyectos sin guardar o en conversión de versión.
 - **Lista de proyectos:** búsqueda por nombre, doble clic para abrir un proyecto (e iniciar su cronometraje), eliminar un proyecto y sus datos, actualizar desde disco.
 - **Reiniciar:** borra el tiempo acumulado del proyecto seleccionado (con confirmación).
+- **Presupuesto de tiempo:** las horas que piensas dedicar a un proyecto, contadas contra su total. Una barra muestra lo que queda y, al agotarse, After Effects muestra un aviso (y puede guardar el proyecto) aunque el panel esté oculto.
 - **Pausa automática por inactividad:** opcional y desactivada por defecto. Pausa el timer tras 5 a 30 minutos sin teclado ni ratón, descuenta ese tiempo y reanuda cuando vuelves al mismo proyecto.
 - **Alternador de formato de tiempo:** cambia entre `HH:MM:SS` y un formato de duración descriptivo.
 - **Dashboard:** tiempo total registrado, tiempo de hoy (real, por día calendario), número de proyectos, y una distribución en dona o en barras horizontales con alternador Top 5 / Todos. Cada proyecto puede tener su propio color.
@@ -103,12 +104,13 @@ Tras `npm run deploy`, reinicia After Effects para cargar el panel actualizado.
    - Selecciona un proyecto en la lista y haz clic en **Reset** para borrar su tiempo, o **Delete** para eliminarlo (ambos requieren pausar el timer primero).
    - Usa el campo de búsqueda para filtrar la lista de proyectos; haz doble clic (o presiona Enter) en un proyecto para abrirlo en After Effects e iniciar su cronometraje.
    - Haz clic en el icono de intercambio junto al display de tiempo para alternar entre `HH:MM:SS` y un formato descriptivo.
+   - Haz clic en **Set time budget** bajo el nombre del proyecto para darle al proyecto abierto un total de horas, ya sea para el proyecto entero (**Whole project**, el tiempo registrado cuenta) o para sumar horas a lo registrado (**Add to tracked**).
 4. **Pestaña Dashboard:**
    - Revisa el tiempo total registrado, el tiempo de hoy, y el número de proyectos rastreados.
    - Alterna entre **Top 5** y **Todos** los proyectos en la vista de distribución.
    - Haz clic en el cuadradito de un proyecto en la leyenda de la dona para elegir su color, o en **Automatic** para volver al gris.
 5. **Ayuda:** haz clic en el icono de ayuda en el pie para ver el estado de la versión, una guía de uso, acceso rápido a la carpeta de tu archivo de datos y la documentación en línea.
-6. **Menú flyout:** abre el menú del panel (arriba a la derecha) para actualizar la lista de proyectos, activar **Auto-pause when idle** o abrir la documentación en línea.
+6. **Menú flyout:** abre el menú del panel (arriba a la derecha) para actualizar la lista de proyectos, activar **Auto-pause when idle**, elegir qué pasa **When the time budget runs out** o abrir la documentación en línea.
 
 ## Datos
 Los datos del temporizador se guardan como JSON en `Documents/Adobe/TimerData/timerData.json`, escrito por el panel a través de un archivo temporal, conservando la versión anterior como `timerData.bak.json`. Los formatos antiguos de versiones anteriores se detectan y migran automáticamente la primera vez que abres la extensión, con una copia de respaldo escrita antes de la migración.

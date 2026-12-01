@@ -21,6 +21,16 @@ export interface ProjectEntry {
    * Optional, so older files load unchanged and the store stays at version 2.
    */
   color?: string
+  /** Opcional como `color`: los archivos anteriores cargan igual y el store sigue en v2. */
+  budget?: ProjectBudget
+}
+
+/** Horas que se quieren dedicar al proyecto, contadas contra `totalSeconds`. */
+export interface ProjectBudget {
+  /** Total del proyecto, incluido lo ya trabajado antes de fijarlo. */
+  seconds: number
+  /** Ya se avisó de que se llegó: evita repetir el aviso cada vez que el panel se recarga. */
+  notified: boolean
 }
 
 /** The current on-disk store format. */

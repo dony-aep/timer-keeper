@@ -6,6 +6,7 @@ import {
   CircleQuestionMark,
   Clapperboard,
   ExternalLink,
+  Flag,
   FolderOpen,
   Hourglass,
   MousePointerClick,
@@ -120,6 +121,11 @@ function HelpContent(props: UpdateProps) {
         <Row icon={Clapperboard} term="Switching projects">
           Open another project and the timer follows. It keeps running if that project already
           has time; otherwise it waits for Start.
+        </Row>
+        <Row icon={Flag} term="Time budget">
+          Set it under the project name: hours for the whole project, counting what is already
+          tracked, or hours to add on top of it. When it runs out, After Effects shows an alert,
+          even with the panel hidden. The panel menu can also save the project at that moment.
         </Row>
         <Row icon={Moon} term="Auto-pause when idle">
           In the panel menu. After 5 to 30 minutes without keyboard or mouse, the timer pauses
